@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Do Bakery · Morning Pickup Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #f7f4ee; --card: #fffdf9; --raised: #efe9df; --line: rgba(31, 27, 22, 0.12); --ink: #1f1b16; --sub: #5c5349; --accent: #1b5e3c; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "IBM Plex Sans", sans-serif; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.55; }
+    .banner { background: var(--ink); color: #f7f4ee; font-size: 12px; padding: 8px 16px; text-align: center; }
+    .banner a { color: #d8c3a5; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+    h1 { font-family: "Fraunces", serif; font-size: 30px; font-weight: 500; }
+    .meta { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--sub); }
+    .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+    h2 { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .item:first-of-type { border-top: 0; }
+    .item-name { font-weight: 500; }
+    .item-note { font-size: 13px; color: var(--sub); }
+    label { display: block; font-size: 13px; font-weight: 500; margin: 12px 0 6px; }
+    input, select { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); font-family: inherit; font-size: 14px; }
+    .submit-btn { margin-top: 16px; width: 100%; height: 40px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 500; cursor: pointer; }
+    .sheet-box { margin-top: 16px; padding: 12px; border-radius: 10px; background: var(--raised); font-family: "IBM Plex Mono", monospace; font-size: 12px; }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    Sample pre-order page prepared for <strong>Do Bakery (Woolloongabba)</strong> by Ho Sy Hiep · <a href="https://hiephoiu.github.io/">Portfolio</a> · <a href="https://batchflow-wms-production.up.railway.app">Live FIFO Stock App</a>
+  </div>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Do Bakery Vietnamese Banh Mi</h1>
+        <p class="item-note">Shop 1/14 Annerley Rd, Woolloongabba QLD 4102 (near Mater Hill)</p>
+      </div>
+      <div class="meta">Direct counter pickup · Zero delivery-app fees</div>
+    </header>
+    <div class="grid">
+      <div class="panel">
+        <h2>Counter Pre-Order Menu</h2>
+        <div class="item">
+          <div>
+            <div class="item-name">Crispy Pork Belly Banh Mi</div>
+            <div class="item-note">Fresh-baked baguette · Made to order</div>
+          </div>
+          <input id="qBanhMi" type="number" min="0" max="30" value="2" style="width:68px;" />
+        </div>
+        <div class="item">
+          <div>
+            <div class="item-name">Fresh Sausage Rolls</div>
+            <div class="item-note">Hot counter item</div>
+          </div>
+          <input id="qRoll" type="number" min="0" max="30" value="1" style="width:68px;" />
+        </div>
+        <div class="item">
+          <div>
+            <div class="item-name">Meat Pies &amp; Sweet Pastries Box</div>
+            <div class="item-note">Office &amp; hospital catering pickup</div>
+          </div>
+          <input id="qPie" type="number" min="0" max="30" value="0" style="width:68px;" />
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Express Counter Pickup</h2>
+        <form id="doForm">
+          <label for="ptime">Pickup Time</label>
+          <select id="ptime">
+            <option value="08:00 AM">08:00 AM (Morning rush)</option>
+            <option value="12:15 PM">12:15 PM (Lunch pickup)</option>
+            <option value="02:30 PM">02:30 PM (Afternoon box)</option>
+          </select>
+          <label for="cname">Name / Office</label>
+          <input id="cname" type="text" value="Mater Hill Team" required />
+          <label for="pnote">Chilli / Coriander Note</label>
+          <input id="pnote" type="text" value="No chilli on 1 banh mi" />
+          <button type="submit" class="submit-btn">Preview Kitchen Sheet Row</button>
+        </form>
+        <div class="sheet-box" id="doOut">Click Preview to see how orders land cleanly in your morning kitchen Google Sheet.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.getElementById("doForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("doOut").textContent =
+        `[Kitchen Sheet] ${document.getElementById("ptime").value} | ${document.getElementById("cname").value} | Banh Mi: ${document.getElementById("qBanhMi").value}, Sausage Rolls: ${document.getElementById("qRoll").value}, Pies: ${document.getElementById("qPie").value} | Note: ${document.getElementById("pnote").value}`;
+    });
+  </script>
+</body>
+</html>

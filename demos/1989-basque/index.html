@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1989 Basque Cheesecakes · Pickup Slot Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #faf7f2; --card: #ffffff; --raised: #f0ebe3; --line: rgba(28, 24, 20, 0.11); --ink: #1c1814; --sub: #5c554d; --accent: #3d405b; --ok: #1b5e3c; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "IBM Plex Sans", sans-serif; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.55; }
+    .banner { background: var(--ink); color: #faf7f2; font-size: 12px; padding: 8px 16px; text-align: center; }
+    .banner a { color: #d8c3a5; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+    h1 { font-family: "Fraunces", serif; font-size: 30px; font-weight: 500; }
+    .meta { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--sub); }
+    .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+    h2 { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .item:first-of-type { border-top: 0; }
+    .item-name { font-weight: 500; }
+    .item-note { font-size: 13px; color: var(--sub); }
+    .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .slot-btn { padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; font-family: "IBM Plex Mono", monospace; font-size: 12px; }
+    .slot-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    label { display: block; font-size: 13px; font-weight: 500; margin: 12px 0 6px; }
+    input, select { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); font-family: inherit; font-size: 14px; }
+    .submit-btn { margin-top: 16px; width: 100%; height: 40px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 500; cursor: pointer; }
+    .sheet-box { margin-top: 16px; padding: 12px; border-radius: 10px; background: var(--raised); font-family: "IBM Plex Mono", monospace; font-size: 12px; }
+    .ok-pill { display: inline-block; padding: 2px 8px; border-radius: 6px; background: rgba(27,94,60,0.12); color: var(--ok); margin-bottom: 8px; }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    Sample pickup-slot mockup prepared for <strong>1989 Basque Cheesecakes</strong> by Ho Sy Hiep · <a href="https://hiephoiu.github.io/">Portfolio</a> · <a href="https://batchflow-wms-production.up.railway.app">Live FIFO Stock App</a>
+  </div>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>1989 Basque Cheesecakes &amp; Desserts</h1>
+        <p class="item-note">Made-to-order cakes · Homebush Pickup &amp; Sydney Delivery</p>
+      </div>
+      <div class="meta">Pickup windows: 12pm / 1pm / 5pm / 6pm</div>
+    </header>
+    <div class="grid">
+      <div class="panel">
+        <h2>Made-to-Order Selection</h2>
+        <div class="item">
+          <div>
+            <div class="item-name">Hojicha Basque Cheesecake</div>
+            <div class="item-note">House special · Cold-storage batch tracked</div>
+          </div>
+          <input id="qHojicha" type="number" min="0" max="10" value="1" style="width:68px;" />
+        </div>
+        <div class="item">
+          <div>
+            <div class="item-name">Classic Burnt Basque Cheesecake</div>
+            <div class="item-note">Baked daily to order</div>
+          </div>
+          <input id="qClassic" type="number" min="0" max="10" value="0" style="width:68px;" />
+        </div>
+        <label>Homebush Pickup Window</label>
+        <div class="slots" id="slotGrid">
+          <button type="button" class="slot-btn active" data-slot="12:00 PM">12:00 PM</button>
+          <button type="button" class="slot-btn" data-slot="1:00 PM">1:00 PM</button>
+          <button type="button" class="slot-btn" data-slot="5:00 PM">5:00 PM</button>
+          <button type="button" class="slot-btn" data-slot="6:00 PM">6:00 PM</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Pickup &amp; Prep Sheet Sync</h2>
+        <form id="form">
+          <label for="fulfill">Fulfillment</label>
+          <select id="fulfill">
+            <option value="Homebush Pickup">Homebush Pickup</option>
+            <option value="Sydney Delivery (8am-11am)">Local Delivery (8am - 11am)</option>
+          </select>
+          <label for="cust">Customer Name</label>
+          <input id="cust" type="text" value="Sample Order" required />
+          <label for="note">Cake Writing / Note</label>
+          <input id="note" type="text" value="Happy Birthday" />
+          <button type="submit" class="submit-btn">Preview Bake Sheet Sync</button>
+        </form>
+        <div class="sheet-box">
+          <span class="ok-pill">Google Sheet + Batch Expiry Ready</span>
+          <div id="out">Choose cakes and pickup window to inspect the automated prep row.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    let chosenSlot = "12:00 PM";
+    document.querySelectorAll(".slot-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".slot-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        chosenSlot = btn.dataset.slot;
+      });
+    });
+    document.getElementById("form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const h = document.getElementById("qHojicha").value;
+      const c = document.getElementById("qClassic").value;
+      document.getElementById("out").textContent =
+        `[Orders Sheet] ${document.getElementById("fulfill").value} @ ${chosenSlot} | Hojicha: ${h}, Classic: ${c} | Note: ${document.getElementById("note").value}`;
+    });
+  </script>
+</body>
+</html>
