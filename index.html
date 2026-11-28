@@ -4,244 +4,684 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ho Sy Hiep</title>
-  <meta name="description" content="Ho Sy Hiep. Food Science student at HCMIU who builds small web apps, Google Sheets automations, and Python bots." />
+  <meta name="description" content="Ho Sy Hiep builds small web tools, Google Sheets automations, and Python bots from Ho Chi Minh City." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fbfaf8;
-      --surface: #f3f1ec;
-      --border: #e4e2dc;
-      --ink: #18181b;
-      --muted: #52525b;
-      --link: #0f4c81;
+      --bg: #f7f4ee;
+      --card: #fdfbf7;
+      --raised: #efe9df;
+      --hairline: rgba(31, 27, 22, 0.11);
+      --ink: #1f1b16;
+      --secondary: #5e554a;
+      --muted: #7b7266;
+      --accent: #1b5e3c;
+      --accent-hover: #14472d;
+      --accent-soft: rgba(27, 94, 60, 0.09);
+      --warn: #a16207;
+      --warn-soft: rgba(161, 98, 7, 0.11);
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: var(--font-sans);
       background: var(--bg);
       color: var(--ink);
-      font-size: 16px;
+      font-size: 15px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-    a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-    a:hover { color: var(--ink); }
-    main { max-width: 650px; margin: 0 auto; padding: 48px 20px 80px; }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    a:hover { color: var(--accent-hover); }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
 
     header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px;
-      margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 48px;
+      border-bottom: 1px solid var(--hairline);
     }
-    .name { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
-    .top-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 0.92rem; }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .name {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .loc {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+    }
+    .nav a {
+      color: var(--secondary);
+      text-decoration: none;
+    }
+    .nav a:hover { color: var(--ink); text-decoration: underline; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fdfbf7 !important;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none !important;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
     .lang-btn {
-      background: var(--surface); color: var(--ink); border: 1px solid var(--border);
-      padding: 4px 12px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; font-family: inherit;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background: var(--raised);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
     }
-    .lang-btn:hover { background: #e8e5de; }
+    .lang-btn:hover { background: #e6dfd2; }
 
-    section { margin-bottom: 40px; }
-    h1 { font-size: 1.5rem; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 16px; font-weight: 600; }
-    h2 { font-size: 0.95rem; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
-    p { margin-bottom: 12px; color: #27272a; }
-    p:last-child { margin-bottom: 0; }
+    section { margin-bottom: 56px; }
 
-    .project { padding: 16px 0; border-top: 1px solid var(--border); }
-    .project:last-child { border-bottom: 1px solid var(--border); }
-    .proj-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
-    .proj-title { font-size: 1.05rem; font-weight: 600; }
-    .proj-meta { font-size: 0.86rem; color: var(--muted); }
-    .stack { font-size: 0.86rem; color: var(--muted); margin-top: 8px; }
-
-    .work-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    .work-list li { padding-left: 16px; position: relative; color: #27272a; }
-    .work-list li::before { content: "-"; position: absolute; left: 0; color: var(--muted); }
-
-    .timeline { display: flex; flex-direction: column; gap: 12px; }
-    .tl-row { display: grid; grid-template-columns: 140px 1fr; gap: 12px; font-size: 0.94rem; }
-    .tl-year { color: var(--muted); font-variant-numeric: tabular-nums; }
-    @media (max-width: 520px) {
-      main { padding: 32px 16px 64px; }
-      .tl-row { grid-template-columns: 1fr; gap: 4px; }
+    .hero { margin-bottom: 56px; }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      font-weight: 500;
+      margin-bottom: 20px;
+      max-width: 640px;
     }
+    .hero p {
+      color: var(--secondary);
+      max-width: 620px;
+      margin-bottom: 12px;
+    }
+    .hero p:last-child { margin-bottom: 0; }
+
+    .sec-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .work-card {
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
+    }
+    .work-card:last-child { margin-bottom: 0; }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .card-top h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .card-top .live-link {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .card-top .live-link:hover { text-decoration: underline; }
+
+    .card-copy {
+      color: var(--secondary);
+      margin-bottom: 16px;
+    }
+
+    /* Coded product preview 1: KhoVan WMS FIFO queue */
+    .preview-win {
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      background: var(--bg);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .win-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: var(--raised);
+      border-bottom: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--secondary);
+    }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .fifo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .fifo-table th {
+      text-align: left;
+      padding: 8px 12px;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 12px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .fifo-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--hairline);
+      color: var(--ink);
+    }
+    .fifo-table tr:last-child td { border-bottom: 0; }
+    .mono { font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .tag-warn {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .tag-ok {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* Coded product preview 2: HCMIU Bot exchange */
+    .chat-box {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bubble-user {
+      align-self: flex-end;
+      background: var(--raised);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: var(--ink);
+      max-width: 85%;
+    }
+    .bubble-bot {
+      align-self: flex-start;
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--ink);
+      max-width: 92%;
+      width: 100%;
+    }
+    .bot-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .bot-row:last-of-type { border-bottom: 0; }
+    .ics-chip {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .help-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .help-item {
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .help-item h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .help-item p {
+      font-size: 14px;
+      color: var(--secondary);
+      line-height: 1.55;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tl-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 16px;
+      align-items: baseline;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 14px;
+    }
+    .tl-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .tl-year {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .tl-main { color: var(--ink); }
+    .tl-sub { color: var(--secondary); font-size: 13px; margin-top: 2px; }
 
     footer {
-      padding-top: 20px; border-top: 1px solid var(--border);
-      font-size: 0.9rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .wrap { padding: 24px 16px 64px; }
+      .hero h1 { font-size: 30px; }
+      .help-grid { grid-template-columns: 1fr; }
+      .tl-row { grid-template-columns: 1fr; gap: 4px; }
+      .fifo-table th:nth-child(2), .fifo-table td:nth-child(2) { display: none; }
     }
   </style>
 </head>
 <body>
-  <main>
+  <div class="wrap">
     <header>
-      <div class="name">Ho Sy Hiep</div>
-      <nav class="top-links">
+      <div class="brand">
+        <span class="name">Ho Sy Hiep</span>
+        <span class="loc">Thu Duc, HCMC (UTC+7)</span>
+      </div>
+      <nav class="nav">
         <a href="https://github.com/hiephoiu" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/hiep-ho-8180b9368" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="cv/CV_HoSyHiep_Web_Automation_Builder_EN.pdf" target="_blank" rel="noopener" data-i18n="cvLink">CV (PDF)</a>
+        <a class="btn-primary" id="cvMainLink" href="cv/CV_HoSyHiep_Web_Automation_Builder_EN.pdf" target="_blank" rel="noopener">CV (PDF)</a>
         <button class="lang-btn" id="langToggle" type="button">Tiếng Việt</button>
       </nav>
     </header>
 
-    <section>
-      <h1 data-i18n="headline">Final-year Food Science student who builds small web tools, Sheets automations, and Python bots.</h1>
+    <section class="hero">
+      <h1 data-i18n="headline">Food science student building small web tools, Sheets scripts, and Python bots.</h1>
       <p data-i18n="intro1">
-        I study Food Science and Technology at International University (VNU-HCMC, taught 100% in English). When lab work is quiet, I build small inventory portals, Google Sheets scripts, and chat bots in Python.
+        I study Food Science and Technology at International University (VNU-HCMC, taught 100% in English). Outside lab shifts, I write practical internal tools when someone needs spreadsheets, stock lists, or class schedules sorted out quickly.
       </p>
       <p data-i18n="intro2">
-        Based in Thu Duc, Ho Chi Minh City (UTC+7), and available 15 to 25 hours a week for 100% remote work. On small freelance jobs, I usually send a working test tab or sample screen first so you can check the flow before paying.
+        Available 15 to 25 hours a week for 100% remote work. On short jobs (1 to 3 days), I build a working sample tab or test script with your layout first so you can check how it behaves before paying.
       </p>
     </section>
 
     <section>
-      <h2 data-i18n="projTitle">Two things I built and run</h2>
+      <h2 class="sec-title" data-i18n="projTitle">Two tools I built and run</h2>
 
-      <article class="project">
-        <div class="proj-head">
-          <span class="proj-title"><a href="https://khovan-wms.up.railway.app" target="_blank" rel="noopener">KhoVan WMS</a></span>
-          <span class="proj-meta" data-i18n="p1Meta">Live on Railway, 30 E2E tests</span>
+      <article class="work-card">
+        <div class="card-top">
+          <h3>KhoVan WMS</h3>
+          <a class="live-link" href="https://khovan-wms.up.railway.app" target="_blank" rel="noopener" data-i18n="openDemo">khovan-wms.up.railway.app -></a>
         </div>
-        <p data-i18n="p1Body">
-          A 9-screen warehouse web app tracking 55 SKUs using SQLite ACID transactions and FIFO expiry dispatch. Changes sync two ways with a 5-table Google AppSheet app via Google Apps Script webhooks. I also wrote a Zalo customer bot backed by Groq with 3-model failover and human handoff, plus a 30+ page PDF manual.
+        <p class="card-copy" data-i18n="p1Body">
+          My family needed stock tracking that would not lose track of near-expiry batches. I wrote a 9-screen web app on SQLite that dispatches oldest batches first, syncs two ways with a 5-table Google AppSheet setup via Apps Script webhooks, and answers quick lookup questions through a Zalo bot.
         </p>
-        <div class="stack">Python, SQLite, HTML/JS, Google AppSheet, Apps Script, Zalo Bot, Groq</div>
+
+        <div class="preview-win">
+          <div class="win-bar">
+            <span data-i18n="wmsBarTitle">FIFO dispatch queue (sample view)</span>
+            <span class="sync-pill" data-i18n="wmsSyncPill">AppSheet webhook OK</span>
+          </div>
+          <table class="fifo-table">
+            <thead>
+              <tr>
+                <th data-i18n="colSku">Batch</th>
+                <th data-i18n="colQty">In stock</th>
+                <th data-i18n="colExp">Expiry</th>
+                <th data-i18n="colState">Rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">SKU-014 · Oat Milk 1L</td>
+                <td class="mono">24 pcs</td>
+                <td class="mono">2026-12-08</td>
+                <td><span class="tag-warn" data-i18n="tagFirst">Ship first</span></td>
+              </tr>
+              <tr>
+                <td class="mono">SKU-031 · Soy Sauce 500ml</td>
+                <td class="mono">48 pcs</td>
+                <td class="mono">2027-03-19</td>
+                <td><span class="tag-ok" data-i18n="tagHold">Hold</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-meta">
+          <span>Python, SQLite ACID, AppSheet, Apps Script, Zalo + Groq failover</span>
+          <span data-i18n="p1Tests">55 SKUs tracked · 30 E2E tests · 30+ p. PDF guide</span>
+        </div>
       </article>
 
-      <article class="project">
-        <div class="proj-head">
-          <span class="proj-title">HCMIU Student Bot</span>
-          <span class="proj-meta" data-i18n="p2Meta">Private repo (edusoft-sync), 358 unit tests</span>
+      <article class="work-card">
+        <div class="card-top">
+          <h3>HCMIU Student Bot</h3>
+          <span class="mono" style="color: var(--muted);" data-i18n="p2Status">Private repo (edusoft-sync)</span>
         </div>
-        <p data-i18n="p2Body">
-          A 24/7 Telegram bot for students at my university. It fetches class timetables, exam dates, grades, and notices, then exports schedules as .ics files for Google and Apple Calendar. It uses Groq for EN-VI summaries and Vietnamese schedule queries, Fernet encryption for stored credentials, AI-XXXXXX OTP codes, and a 50 requests/day limit per user.
+        <p class="card-copy" data-i18n="p2Body">
+          Checking class rooms and exam schedules on our university portal took too many taps on mobile. I built a Telegram bot running 24/7 that fetches timetables and grades, generates .ics files for Apple and Google Calendar, and replies to Vietnamese schedule questions with OTP-protected sessions.
         </p>
-        <div class="stack">Python, Telegram Bot API, .ics Calendar, Fernet, Groq</div>
+
+        <div class="preview-win">
+          <div class="win-bar">
+            <span>@hcmiu_student_bot</span>
+            <span class="mono">OTP: AI-482910</span>
+          </div>
+          <div class="chat-box">
+            <div class="bubble-user" data-i18n="botUserMsg">Tuần này có lịch thi gì không?</div>
+            <div class="bubble-bot">
+              <div class="bot-row">
+                <span data-i18n="botExam1">Food Chemistry Lab</span>
+                <span class="mono">Sat 08:00 · A1-402</span>
+              </div>
+              <div class="bot-row">
+                <span data-i18n="botExam2">Quality Control</span>
+                <span class="mono">Mon 13:15 · LA-204</span>
+              </div>
+              <span class="ics-chip" data-i18n="botIcsBtn">Export hcmiu_schedule.ics</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-meta">
+          <span>Python, Telegram Bot API, .ics Calendar, Fernet, Groq</span>
+          <span data-i18n="p2Tests">50 req/day quota · 358 unit tests</span>
+        </div>
       </article>
     </section>
 
     <section>
-      <h2 data-i18n="workTitle">What I take on (1 to 3 days)</h2>
-      <ul class="work-list" data-i18n-list="workList">
-        <li>Google Sheets, Apps Script, and AppSheet: stock/expense trackers, email reminders, webhook sync, PDF buttons.</li>
-        <li>Small web apps and landing pages: SQLite backends, responsive HTML/JS pages, order or signup forms connected to Sheets.</li>
-        <li>Python scripts and chat bots: Telegram or Zalo bots, CSV/Excel reconciliation, clean data extraction without bypassing logins or CAPTCHAs.</li>
-        <li>English-Vietnamese translation: product copy, technical guides, and academic reports (6 months prior freelance translation).</li>
-      </ul>
+      <h2 class="sec-title" data-i18n="workTitle">What I help with (1 to 3 days)</h2>
+      <div class="help-grid" id="helpGrid">
+        <div class="help-item">
+          <h3 data-i18n="h1Title">Google Sheets & AppSheet</h3>
+          <p data-i18n="h1Desc">Inventory or expense trackers, Apps Script alerts, webhook sync between Sheets and web forms, and one-click PDF exports.</p>
+        </div>
+        <div class="help-item">
+          <h3 data-i18n="h2Title">Small web tools</h3>
+          <p data-i18n="h2Desc">Clean single-page sites or multi-screen SQLite portals for orders, internal tracking, and customer lookup without framework bloat.</p>
+        </div>
+        <div class="help-item">
+          <h3 data-i18n="h3Title">Python scripts & chat bots</h3>
+          <p data-i18n="h3Desc">Telegram or Zalo bots, Excel/CSV cleanup scripts, and scheduled data pulls from public sources (no login or CAPTCHA bypassing).</p>
+        </div>
+        <div class="help-item">
+          <h3 data-i18n="h4Title">English-Vietnamese translation</h3>
+          <p data-i18n="h4Desc">Manuals, app copy, and technical or academic documents written in natural Vietnamese or English (6 months prior freelance work).</p>
+        </div>
+      </div>
     </section>
 
     <section>
-      <h2 data-i18n="bgTitle">Background</h2>
-      <div class="timeline" data-i18n-timeline="timeline">
-        <div class="tl-row"><span class="tl-year">2024 - now</span><span>Lab Volunteer, School of Food Technology, HCMIU</span></div>
-        <div class="tl-row"><span class="tl-year">2023 - 2027 (exp.)</span><span>B.Eng. Food Science &amp; Technology, HCMIU (100% English program)</span></div>
-        <div class="tl-row"><span class="tl-year">2026</span><span>Generative AI for Educators Certificate, Google for Education</span></div>
-        <div class="tl-row"><span class="tl-year">2022 - 2023</span><span>Freelance Translator EN-VI (6 months)</span></div>
+      <h2 class="sec-title" data-i18n="bgTitle">Timeline</h2>
+      <div class="timeline" id="timelineBox">
+        <div class="tl-row">
+          <span class="tl-year">2026</span>
+          <div>
+            <div class="tl-main" data-i18n="tl1Main">Generative AI for Educators Certificate</div>
+            <div class="tl-sub">Google for Education</div>
+          </div>
+        </div>
+        <div class="tl-row">
+          <span class="tl-year" data-i18n="tl2Year">2024 - present</span>
+          <div>
+            <div class="tl-main" data-i18n="tl2Main">Lab Volunteer, School of Food Technology</div>
+            <div class="tl-sub">International University, VNU-HCMC</div>
+          </div>
+        </div>
+        <div class="tl-row">
+          <span class="tl-year" data-i18n="tl3Year">2023 - 2027</span>
+          <div>
+            <div class="tl-main" data-i18n="tl3Main">B.Eng. Food Science & Technology (expected 2027)</div>
+            <div class="tl-sub" data-i18n="tl3Sub">International University, VNU-HCMC (100% English program)</div>
+          </div>
+        </div>
+        <div class="tl-row">
+          <span class="tl-year">2022 - 2023</span>
+          <div>
+            <div class="tl-main" data-i18n="tl4Main">Freelance English-Vietnamese Translator (6 months)</div>
+            <div class="tl-sub" data-i18n="tl4Sub">Documents, UI strings, and general translation</div>
+          </div>
+        </div>
       </div>
     </section>
 
     <footer>
-      <span>Email: <a href="mailto:hiepgavyvien@gmail.com">hiepgavyvien@gmail.com</a></span>
-      <span>Zalo / Tel: <a href="tel:+84987426911">+84 987 426 911</a></span>
-      <a href="cv/CV_HoSyHiep_AI_Builder_AppSheet_VN.pdf" target="_blank" rel="noopener">CV VN (PDF)</a>
+      <div class="footer-links">
+        <span>Email: <a href="mailto:hiepgavyvien@gmail.com">hiepgavyvien@gmail.com</a></span>
+        <span>Zalo / Tel: <a href="tel:+84987426911">+84 987 426 911</a></span>
+      </div>
+      <a id="cvAltLink" href="cv/CV_HoSyHiep_AI_Builder_AppSheet_VN.pdf" target="_blank" rel="noopener">CV VN (PDF)</a>
     </footer>
-  </main>
+  </div>
 
   <script>
     const copy = {
       en: {
         toggle: "Tiếng Việt",
-        cvLink: "CV (PDF)",
-        headline: "Final-year Food Science student who builds small web tools, Sheets automations, and Python bots.",
-        intro1: "I study Food Science and Technology at International University (VNU-HCMC, taught 100% in English). When lab work is quiet, I build small inventory portals, Google Sheets scripts, and chat bots in Python.",
-        intro2: "Based in Thu Duc, Ho Chi Minh City (UTC+7), and available 15 to 25 hours a week for 100% remote work. On small freelance jobs, I usually send a working test tab or sample screen first so you can check the flow before paying.",
-        projTitle: "Two things I built and run",
-        p1Meta: "Live on Railway, 30 E2E tests",
-        p1Body: "A 9-screen warehouse web app tracking 55 SKUs using SQLite ACID transactions and FIFO expiry dispatch. Changes sync two ways with a 5-table Google AppSheet app via Google Apps Script webhooks. I also wrote a Zalo customer bot backed by Groq with 3-model failover and human handoff, plus a 30+ page PDF manual.",
-        p2Meta: "Private repo (edusoft-sync), 358 unit tests",
-        p2Body: "A 24/7 Telegram bot for students at my university. It fetches class timetables, exam dates, grades, and notices, then exports schedules as .ics files for Google and Apple Calendar. It uses Groq for EN-VI summaries and Vietnamese schedule queries, Fernet encryption for stored credentials, AI-XXXXXX OTP codes, and a 50 requests/day limit per user.",
-        workTitle: "What I take on (1 to 3 days)",
-        workList: [
-          "Google Sheets, Apps Script, and AppSheet: stock/expense trackers, email reminders, webhook sync, PDF buttons.",
-          "Small web apps and landing pages: SQLite backends, responsive HTML/JS pages, order or signup forms connected to Sheets.",
-          "Python scripts and chat bots: Telegram or Zalo bots, CSV/Excel reconciliation, clean data extraction without bypassing logins or CAPTCHAs.",
-          "English-Vietnamese translation: product copy, technical guides, and academic reports (6 months prior freelance translation)."
-        ],
-        bgTitle: "Background",
-        timeline: [
-          ["2024 - now", "Lab Volunteer, School of Food Technology, HCMIU"],
-          ["2023 - 2027 (exp.)", "B.Eng. Food Science & Technology, HCMIU (100% English program)"],
-          ["2026", "Generative AI for Educators Certificate, Google for Education"],
-          ["2022 - 2023", "Freelance Translator EN-VI (6 months)"]
-        ]
+        cvMainText: "CV (PDF)",
+        cvMainHref: "cv/CV_HoSyHiep_Web_Automation_Builder_EN.pdf",
+        cvAltText: "CV VN (PDF)",
+        cvAltHref: "cv/CV_HoSyHiep_AI_Builder_AppSheet_VN.pdf",
+        headline: "Food science student building small web tools, Sheets scripts, and Python bots.",
+        intro1: "I study Food Science and Technology at International University (VNU-HCMC, taught 100% in English). Outside lab shifts, I write practical internal tools when someone needs spreadsheets, stock lists, or class schedules sorted out quickly.",
+        intro2: "Available 15 to 25 hours a week for 100% remote work. On short jobs (1 to 3 days), I build a working sample tab or test script with your layout first so you can check how it behaves before paying.",
+        projTitle: "Two tools I built and run",
+        openDemo: "khovan-wms.up.railway.app ->",
+        p1Body: "My family needed stock tracking that would not lose track of near-expiry batches. I wrote a 9-screen web app on SQLite that dispatches oldest batches first, syncs two ways with a 5-table Google AppSheet setup via Apps Script webhooks, and answers quick lookup questions through a Zalo bot.",
+        wmsBarTitle: "FIFO dispatch queue (sample view)",
+        wmsSyncPill: "AppSheet webhook OK",
+        colSku: "Batch",
+        colQty: "In stock",
+        colExp: "Expiry",
+        colState: "Rule",
+        tagFirst: "Ship first",
+        tagHold: "Hold",
+        p1Tests: "55 SKUs tracked · 30 E2E tests · 30+ p. PDF guide",
+        p2Status: "Private repo (edusoft-sync)",
+        p2Body: "Checking class rooms and exam schedules on our university portal took too many taps on mobile. I built a Telegram bot running 24/7 that fetches timetables and grades, generates .ics files for Apple and Google Calendar, and replies to Vietnamese schedule questions with OTP-protected sessions.",
+        botUserMsg: "Tuần này có lịch thi gì không?",
+        botExam1: "Food Chemistry Lab",
+        botExam2: "Quality Control",
+        botIcsBtn: "Export hcmiu_schedule.ics",
+        p2Tests: "50 req/day quota · 358 unit tests",
+        workTitle: "What I help with (1 to 3 days)",
+        h1Title: "Google Sheets & AppSheet",
+        h1Desc: "Inventory or expense trackers, Apps Script alerts, webhook sync between Sheets and web forms, and one-click PDF exports.",
+        h2Title: "Small web tools",
+        h2Desc: "Clean single-page sites or multi-screen SQLite portals for orders, internal tracking, and customer lookup without framework bloat.",
+        h3Title: "Python scripts & chat bots",
+        h3Desc: "Telegram or Zalo bots, Excel/CSV cleanup scripts, and scheduled data pulls from public sources (no login or CAPTCHA bypassing).",
+        h4Title: "English-Vietnamese translation",
+        h4Desc: "Manuals, app copy, and technical or academic documents written in natural Vietnamese or English (6 months prior freelance work).",
+        bgTitle: "Timeline",
+        tl1Main: "Generative AI for Educators Certificate",
+        tl2Year: "2024 - present",
+        tl2Main: "Lab Volunteer, School of Food Technology",
+        tl3Year: "2023 - 2027",
+        tl3Main: "B.Eng. Food Science & Technology (expected 2027)",
+        tl3Sub: "International University, VNU-HCMC (100% English program)",
+        tl4Main: "Freelance English-Vietnamese Translator (6 months)",
+        tl4Sub: "Documents, UI strings, and general translation"
       },
       vi: {
         toggle: "English",
-        cvLink: "CV Anh (PDF)",
-        headline: "Sinh viên năm cuối Công nghệ Thực phẩm tự làm web quản lý nhỏ, Google Sheets và bot Python.",
-        intro1: "Mình học Kỹ sư Công nghệ Thực phẩm tại ĐH Quốc tế (ĐHQG TP.HCM, học hoàn toàn bằng tiếng Anh). Ngoài giờ trực phòng thí nghiệm, mình làm web quản lý gọn, viết Apps Script cho Google Sheets/AppSheet và bot Telegram/Zalo bằng Python.",
-        intro2: "Mình ở Thủ Đức, TP.HCM (múi giờ UTC+7), rảnh khoảng 15 đến 25 giờ/tuần làm 100% remote. Với kèo nhỏ 1 đến 3 ngày, mình thường dựng trước 1 tab hoặc 1 màn hình chạy thử để khách xem đúng ý rồi mới chốt thanh toán.",
-        projTitle: "Hai sản phẩm đã tự làm và chạy thật",
-        p1Meta: "Đang chạy trên Railway, 30 test E2E",
-        p1Body: "Web quản lý kho 9 màn hình theo dõi 55 SKU bằng SQLite ACID và xuất kho FIFO theo hạn sử dụng. Dữ liệu đồng bộ hai chiều với app AppSheet 5 bảng thông qua webhook Google Apps Script. Kèm Zalo Bot dùng Groq failover 3 model, tự chuyển nhân viên khi cần và bộ tài liệu HDSD PDF hơn 30 trang.",
-        p2Meta: "Repo private (edusoft-sync), 358 unit test",
-        p2Body: "Bot Telegram chạy 24/7 cho sinh viên trường mình lấy thời khóa biểu, lịch thi, bảng điểm và thông báo, sau đó xuất lịch ra file .ics cho Google hoặc Apple Calendar. Có Groq AI tóm tắt song ngữ Anh-Việt, tìm lịch bằng tiếng Việt, mã hóa Fernet, mã OTP AI-XXXXXX và giới hạn 50 lượt/ngày.",
+        cvMainText: "CV Tiếng Việt (PDF)",
+        cvMainHref: "cv/CV_HoSyHiep_AI_Builder_AppSheet_VN.pdf",
+        cvAltText: "CV EN (PDF)",
+        cvAltHref: "cv/CV_HoSyHiep_Web_Automation_Builder_EN.pdf",
+        headline: "Sinh viên Công nghệ Thực phẩm tự làm web gọn, Google Sheets và bot Python.",
+        intro1: "Mình đang học Công nghệ Thực phẩm tại ĐH Quốc tế (ĐHQG TP.HCM, chương trình 100% tiếng Anh). Lúc rảnh ngoài giờ trực phòng thí nghiệm, mình hay viết mấy công cụ nhỏ cho người quen hoặc khách cần gom bảng tính, theo dõi kho hay lịch trình cho đỡ thao tác tay.",
+        intro2: "Mình làm 100% remote khoảng 15 đến 25 giờ/tuần. Với mấy việc ngắn hạn 1 đến 3 ngày, mình hay làm trước 1 bản chạy thử hoặc 1 sheet mẫu đúng cấu trúc của bạn để bạn kiểm tra tận tay rồi mới chốt trả phí.",
+        projTitle: "Hai sản phẩm đã tự viết và đang chạy",
+        openDemo: "Mở demo trên Railway ->",
+        p1Body: "Người nhà cần một chỗ theo dõi hàng nhập xuất để không bị sót lô sắp hết hạn. Mình làm bộ web 9 màn hình chạy SQLite ép xuất trước lô cũ, nối đồng bộ hai chiều với file AppSheet 5 bảng qua webhook Apps Script, kèm thêm bot Zalo để hỏi nhanh tồn kho.",
+        wmsBarTitle: "Hàng đợi xuất FIFO (mẫu giao diện)",
+        wmsSyncPill: "AppSheet webhook OK",
+        colSku: "Lô hàng",
+        colQty: "Tồn kho",
+        colExp: "Hạn dùng",
+        colState: "Thứ tự",
+        tagFirst: "Xuất trước",
+        tagHold: "Giữ lại",
+        p1Tests: "Theo dõi 55 SKU · 30 test E2E · HDSD 30+ trang",
+        p2Status: "Repo riêng tư (edusoft-sync)",
+        p2Body: "Trang web trường hơi khó xem phòng học với lịch thi trên điện thoại nên mình viết bot Telegram chạy 24/7 để kéo thời khóa biểu và điểm về máy. Bạn có thể hỏi lịch bằng tiếng Việt tự nhiên hoặc bấm xuất file .ics đưa thẳng vào Google/Apple Calendar.",
+        botUserMsg: "Tuần này có lịch thi gì không?",
+        botExam1: "Thí nghiệm Hóa thực phẩm",
+        botExam2: "Kiểm soát chất lượng",
+        botIcsBtn: "Tải file hcmiu_schedule.ics",
+        p2Tests: "Giới hạn 50 lượt/ngày · 358 unit test",
         workTitle: "Việc mình nhận làm (giao trong 1 đến 3 ngày)",
-        workList: [
-          "Google Sheets, Apps Script và AppSheet: file theo dõi kho/thu chi, tự gửi mail nhắc hạn, đồng bộ webhook, nút xuất PDF.",
-          "Web nhỏ và landing page: backend SQLite, giao diện HTML/JS gọn nhẹ, form nhận đơn đổ thẳng về Google Sheets.",
-          "Script Python và chat bot: bot Telegram/Zalo, đối soát file Excel/CSV, gom dữ liệu công khai (không vượt đăng nhập hay CAPTCHA).",
-          "Dịch thuật Anh - Việt: tài liệu kỹ thuật, giao diện web và báo cáo học thuật (có 6 tháng làm dịch tự do 2022-2023)."
-        ],
-        bgTitle: "Lý lịch ngắn gọn",
-        timeline: [
-          ["2024 - nay", "Tình nguyện viên phòng thí nghiệm, Khoa Công nghệ Thực phẩm HCMIU"],
-          ["2023 - 2027 (dự kiến)", "Kỹ sư Công nghệ Thực phẩm, ĐH Quốc tế - ĐHQG TP.HCM (100% tiếng Anh)"],
-          ["2026", "Chứng chỉ Generative AI for Educators, Google for Education"],
-          ["2022 - 2023", "Freelance Translator Anh - Việt (6 tháng)"]
-        ]
+        h1Title: "Google Sheets & AppSheet",
+        h1Desc: "Lập bảng theo dõi thu chi/tồn kho, viết Apps Script gửi mail nhắc hạn, nối webhook đồng bộ form với bảng tính và xuất PDF nhanh.",
+        h2Title: "Web nhỏ & trang giới thiệu",
+        h2Desc: "Làm trang landing gọn nhẹ hoặc web nội bộ chạy SQLite để nhận đơn, tra cứu sản phẩm mà không bị nặng máy hay rườm rà.",
+        h3Title: "Script Python & chat bot",
+        h3Desc: "Bot Telegram/Zalo, script dọn file Excel/CSV hàng loạt và kéo dữ liệu từ nguồn công khai (không nhận vượt đăng nhập hay giải CAPTCHA).",
+        h4Title: "Dịch thuật Anh - Việt",
+        h4Desc: "Dịch tài liệu hướng dẫn, giao diện web/app và bài báo cáo sang tiếng Việt hoặc tiếng Anh tự nhiên (từng làm dịch tự do 6 tháng).",
+        bgTitle: "Mốc thời gian",
+        tl1Main: "Chứng chỉ Generative AI for Educators",
+        tl2Year: "2024 - nay",
+        tl2Main: "Tình nguyện viên phòng thí nghiệm, Khoa Công nghệ Thực phẩm",
+        tl3Year: "2023 - 2027",
+        tl3Main: "Kỹ sư Công nghệ Thực phẩm (dự kiến tốt nghiệp 2027)",
+        tl3Sub: "ĐH Quốc tế, ĐHQG TP.HCM (chương trình 100% tiếng Anh)",
+        tl4Main: "Freelance Translator Anh - Việt (6 tháng)",
+        tl4Sub: "Dịch tài liệu, câu chữ giao diện và văn bản tổng hợp"
       }
     };
 
     let lang = "en";
     const btn = document.getElementById("langToggle");
-    btn.addEventListener("click", () => {
-      lang = lang === "en" ? "vi" : "en";
+    const cvMain = document.getElementById("cvMainLink");
+    const cvAlt = document.getElementById("cvAltLink");
+
+    function applyLang(next) {
+      lang = next;
       const d = copy[lang];
-      btn.textContent = d.toggle;
       document.documentElement.lang = lang;
+      btn.textContent = d.toggle;
+      cvMain.textContent = d.cvMainText;
+      cvMain.setAttribute("href", d.cvMainHref);
+      cvAlt.textContent = d.cvAltText;
+      cvAlt.setAttribute("href", d.cvAltHref);
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const k = el.getAttribute("data-i18n");
         if (d[k]) el.textContent = d[k];
       });
-      document.querySelectorAll("[data-i18n-list]").forEach((ul) => {
-        const k = ul.getAttribute("data-i18n-list");
-        if (Array.isArray(d[k])) {
-          ul.innerHTML = "";
-          d[k].forEach((item) => {
-            const li = document.createElement("li");
-            li.textContent = item;
-            ul.appendChild(li);
-          });
-        }
-      });
-      document.querySelectorAll("[data-i18n-timeline]").forEach((box) => {
-        const k = box.getAttribute("data-i18n-timeline");
-        if (Array.isArray(d[k])) {
-          box.innerHTML = "";
-          d[k].forEach(([yr, txt]) => {
-            const row = document.createElement("div");
-            row.className = "tl-row";
-            const y = document.createElement("span");
-            y.className = "tl-year";
-            y.textContent = yr;
-            const t = document.createElement("span");
-            t.textContent = txt;
-            row.appendChild(y);
-            row.appendChild(t);
-            box.appendChild(row);
-          });
-        }
-      });
-    });
+    }
+
+    btn.addEventListener("click", () => applyLang(lang === "en" ? "vi" : "en"));
+
+    if (new URLSearchParams(window.location.search).get("lang") === "vi") {
+      applyLang("vi");
+    }
   </script>
 </body>
 </html>

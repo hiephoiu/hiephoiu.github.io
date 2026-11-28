@@ -1,19 +1,21 @@
-# Portfolio Web Tĩnh (1-Page GitHub Pages Ready)
+# Ho Sy Hiep (`hiephoiu.github.io`)
 
-Thư mục này chứa trang Portfolio cá nhân `index.html` (song ngữ Anh - Việt, responsive trên cả desktop và điện thoại), chỉ đưa đúng 2 sản phẩm tự làm thật (`KhoVận WMS` và `HCMIU Student Bot`) cùng hồ sơ HCMIU chuẩn.
+Personal portfolio page and downloadable CVs built in plain HTML and CSS.
 
-## Cách bật link Portfolio công khai miễn phí trong 30 giây bằng `gh` (đã đăng nhập sẵn `hiephoiu`)
+- **Portfolio:** https://hiephoiu.github.io/
+- **CV (English PDF):** https://hiephoiu.github.io/cv/CV_HoSyHiep_Web_Automation_Builder_EN.pdf
+- **CV (Vietnamese PDF):** https://hiephoiu.github.io/cv/CV_HoSyHiep_AI_Builder_AppSheet_VN.pdf
 
-Khi bạn muốn tạo repo public `hiephoiu.github.io` để lấy link vĩnh viễn `https://hiephoiu.github.io/`, chạy đúng 4 dòng lệnh sau trong Terminal:
+## Featured Work
 
-```bash
-cd /Users/hohiep/freelance-hub/portfolio
-git init -b main
-git add index.html
-git commit -m "Publish personal portfolio"
-gh repo create hiephoiu.github.io --public --source=. --remote=origin --push
-```
+1. **KhoVan WMS** ([Live Demo](https://khovan-wms.up.railway.app))
+   - 9-screen warehouse web portal backed by SQLite ACID transactions and FIFO expiry dispatch across 55 SKUs.
+   - Two-way sync with a 5-table Google AppSheet app via Google Apps Script webhooks, plus a Zalo support bot (Groq failover + human handoff), 30 E2E tests, and a 30+ page PDF manual.
+2. **HCMIU Student Bot** (`edusoft-sync`, private repository)
+   - 24/7 Telegram bot for International University (VNU-HCMC) students to check timetables, exam dates, grades, and notices, and export `.ics` files to Google or Apple Calendar.
+   - Includes Groq bilingual EN-VI summaries, natural Vietnamese schedule queries, Fernet credential encryption, `AI-XXXXXX` OTP verification, 50 requests/day quota, and 358 unit tests.
 
-Sau khi push xong:
-1. Mở `https://github.com/hiephoiu/hiephoiu.github.io/settings/pages` (hoặc đợi GitHub Pages tự kích hoạt nhánh `main` `/` root).
-2. Sau 1-2 phút, link portfolio thật sẽ hoạt động tại `https://hiephoiu.github.io/` để điền vào mọi form ứng tuyển và gửi khách quốc tế.
+## Contact
+
+- **Email:** hiepgavyvien@gmail.com
+- **LinkedIn:** https://www.linkedin.com/in/hiep-ho-8180b9368
