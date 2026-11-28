@@ -29,44 +29,44 @@
 
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px;
-      margin-bottom: 36px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+      margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
     }
-    .name { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
-    .top-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 0.92rem; }
+    .name { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
+    .top-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 0.92rem; }
     .lang-btn {
       background: var(--surface); color: var(--ink); border: 1px solid var(--border);
-      padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; font-family: inherit;
+      padding: 4px 12px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; font-family: inherit;
     }
     .lang-btn:hover { background: #e8e5de; }
 
-    section { margin-bottom: 38px; }
-    h1 { font-size: 1.55rem; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 14px; font-weight: 700; }
-    h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 14px; font-weight: 600; }
+    section { margin-bottom: 40px; }
+    h1 { font-size: 1.5rem; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 16px; font-weight: 600; }
+    h2 { font-size: 0.95rem; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
     p { margin-bottom: 12px; color: #27272a; }
     p:last-child { margin-bottom: 0; }
 
-    .project { padding: 18px 0; border-top: 1px solid var(--border); }
+    .project { padding: 16px 0; border-top: 1px solid var(--border); }
     .project:last-child { border-bottom: 1px solid var(--border); }
-    .proj-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+    .proj-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
     .proj-title { font-size: 1.05rem; font-weight: 600; }
     .proj-meta { font-size: 0.86rem; color: var(--muted); }
     .stack { font-size: 0.86rem; color: var(--muted); margin-top: 8px; }
 
-    .work-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .work-list li { padding-left: 14px; position: relative; color: #27272a; }
+    .work-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .work-list li { padding-left: 16px; position: relative; color: #27272a; }
     .work-list li::before { content: "-"; position: absolute; left: 0; color: var(--muted); }
 
-    .timeline { display: flex; flex-direction: column; gap: 10px; }
-    .tl-row { display: grid; grid-template-columns: 135px 1fr; gap: 12px; font-size: 0.94rem; }
+    .timeline { display: flex; flex-direction: column; gap: 12px; }
+    .tl-row { display: grid; grid-template-columns: 140px 1fr; gap: 12px; font-size: 0.94rem; }
     .tl-year { color: var(--muted); font-variant-numeric: tabular-nums; }
     @media (max-width: 520px) {
       main { padding: 32px 16px 64px; }
-      .tl-row { grid-template-columns: 1fr; gap: 2px; }
+      .tl-row { grid-template-columns: 1fr; gap: 4px; }
     }
 
     footer {
       padding-top: 20px; border-top: 1px solid var(--border);
-      font-size: 0.9rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 14px;
+      font-size: 0.9rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 16px;
     }
   </style>
 </head>
