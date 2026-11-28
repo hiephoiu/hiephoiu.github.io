@@ -3,95 +3,235 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bakery & Food Shop · Preorder Sheet Demo</title>
+  <title>Artisan Bakehouse Pre-Order · Demo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg: #f7f4ee; --card: #fffdf9; --raised: #efe9df; --line: rgba(31, 27, 22, 0.12); --ink: #1f1b16; --sub: #5c5349; --accent: #1b5e3c; }
+    :root { --bg: #f8f5ef; --card: #fffdf9; --raised: #efeae0; --line: rgba(34, 28, 22, 0.12); --ink: #221c16; --sub: #5c5349; --accent: #7c3f1d; --accent-soft: rgba(124, 63, 29, 0.10); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: "IBM Plex Sans", sans-serif; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.55; }
-    .banner { background: var(--ink); color: #f7f4ee; font-size: 12px; padding: 8px 16px; text-align: center; }
+    .banner { background: var(--ink); color: #f8f5ef; font-size: 12px; padding: 8px 16px; text-align: center; }
     .banner a { color: #d8c3a5; }
-    .wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
-    h1 { font-family: "Fraunces", serif; font-size: 30px; font-weight: 500; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 28px 20px 64px; }
+    .preview-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 14px; background: var(--raised); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 20px; font-size: 13px; }
+    .preview-bar label { margin: 0; font-weight: 500; color: var(--sub); white-space: nowrap; }
+    .preview-bar input { flex: 1; min-width: 210px; padding: 6px 10px; border-radius: 7px; border: 1px solid var(--line); background: var(--card); font-family: inherit; font-size: 13px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+    h1 { font-family: "Fraunces", serif; font-size: 30px; font-weight: 500; letter-spacing: -0.01em; }
     .meta { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--sub); }
-    .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
+    .grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; align-items: start; }
     .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
     h2 { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
     .item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
     .item:first-of-type { border-top: 0; }
     .item-name { font-weight: 500; }
     .item-note { font-size: 13px; color: var(--sub); }
+    .qty-ctrl { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .qbtn { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--line); background: var(--raised); cursor: pointer; font-weight: 600; color: var(--ink); }
+    .qbtn:hover { background: #e5ddd0; }
+    .qval { font-family: "IBM Plex Mono", monospace; width: 22px; text-align: center; font-size: 13px; }
     label { display: block; font-size: 13px; font-weight: 500; margin: 12px 0 6px; }
-    input, select { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); font-family: inherit; font-size: 14px; }
-    .submit-btn { margin-top: 16px; width: 100%; height: 40px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 500; cursor: pointer; }
-    .sheet-box { margin-top: 16px; padding: 12px; border-radius: 10px; background: var(--raised); font-family: "IBM Plex Mono", monospace; font-size: 12px; }
-    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+    label:first-of-type { margin-top: 0; }
+    input, select { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); font-family: inherit; font-size: 14px; color: var(--ink); }
+    .submit-btn { margin-top: 16px; width: 100%; height: 40px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 500; cursor: pointer; font-size: 14px; }
+    .submit-btn:hover { opacity: 0.92; }
+    .sheet-panel { margin-top: 22px; }
+    .sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .ok-pill { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 500; }
+    .reset-btn { padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--raised); font-size: 12px; cursor: pointer; color: var(--ink); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+    table { width: 100%; border-collapse: collapse; font-family: "IBM Plex Mono", monospace; font-size: 12px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--raised); color: var(--sub); font-weight: 500; }
+    tr:last-child td { border-bottom: 0; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="banner">
-    Interactive bakery pre-order template · Built by Ho Sy Hiep · <a href="https://hiephoiu.github.io/">Portfolio</a> · <a href="https://batchflow-wms-production.up.railway.app">Live FIFO Stock App</a>
+    Interactive bakery pre-order demo · Built by Ho Sy Hiep · <a href="https://hiephoiu.github.io/">Portfolio</a> · <a href="https://batchflow-wms-production.up.railway.app">Live FIFO Stock App</a>
   </div>
   <div class="wrap">
+    <div class="preview-bar">
+      <label for="shopNameInput">Try with your shop name:</label>
+      <input id="shopNameInput" type="text" placeholder="e.g. Hearth &amp; Crumb Bakehouse" maxlength="64" />
+    </div>
+
     <header>
       <div>
-        <h1>Sample Bakehouse Pre-Order</h1>
-        <p class="item-note">Standalone order page + automated Google Sheets kitchen tally (zero marketplace cut)</p>
+        <h1 id="shopTitle">Artisan Bakehouse Pre-Order</h1>
+        <p class="item-note">Weekly bake drops, pickup windows, and automatic Google Sheets production tally</p>
       </div>
-      <div class="meta">Customizable menu, pickup slots &amp; FIFO stock alerts</div>
+      <div class="meta">Batch-capped slots · Sheet sync preview</div>
     </header>
+
     <div class="grid">
       <div class="panel">
-        <h2>Pre-Order Menu (Sample Items)</h2>
+        <h2>Weekly Bake Drop Menu</h2>
         <div class="item">
           <div>
             <div class="item-name">Artisan Sourdough Loaf</div>
-            <div class="item-note">Batch limit: 15 loaves per window</div>
+            <div class="item-note">Slow fermented · Batch cap: 15/slot</div>
           </div>
-          <input id="q1" type="number" min="0" max="20" value="1" style="width:68px;" />
+          <div class="qty-ctrl">
+            <button type="button" class="qbtn" data-id="sourdough" data-d="-1">-</button>
+            <span class="qval" id="q-sourdough">1</span>
+            <button type="button" class="qbtn" data-id="sourdough" data-d="1">+</button>
+          </div>
         </div>
         <div class="item">
           <div>
             <div class="item-name">Signature Burnt Cheesecake (6-inch)</div>
-            <div class="item-note">Cold-storage expiry tracked</div>
+            <div class="item-note">Cold-storage FIFO expiry tracked</div>
           </div>
-          <input id="q2" type="number" min="0" max="20" value="1" style="width:68px;" />
+          <div class="qty-ctrl">
+            <button type="button" class="qbtn" data-id="cheesecake" data-d="-1">-</button>
+            <span class="qval" id="q-cheesecake">1</span>
+            <button type="button" class="qbtn" data-id="cheesecake" data-d="1">+</button>
+          </div>
         </div>
         <div class="item">
           <div>
-            <div class="item-name">Assorted Pastry Box (6 pcs)</div>
-            <div class="item-note">Made to order</div>
+            <div class="item-name">Assorted Pastry &amp; Cookie Box (6 pcs)</div>
+            <div class="item-note">Baked to order</div>
           </div>
-          <input id="q3" type="number" min="0" max="20" value="0" style="width:68px;" />
+          <div class="qty-ctrl">
+            <button type="button" class="qbtn" data-id="pastryBox" data-d="-1">-</button>
+            <span class="qval" id="q-pastryBox">0</span>
+            <button type="button" class="qbtn" data-id="pastryBox" data-d="1">+</button>
+          </div>
+        </div>
+        <div class="item">
+          <div>
+            <div class="item-name">Custom Celebration Cake (6-inch)</div>
+            <div class="item-note">Includes custom message note</div>
+          </div>
+          <div class="qty-ctrl">
+            <button type="button" class="qbtn" data-id="customCake" data-d="-1">-</button>
+            <span class="qval" id="q-customCake">0</span>
+            <button type="button" class="qbtn" data-id="customCake" data-d="1">+</button>
+          </div>
         </div>
       </div>
+
       <div class="panel">
-        <h2>Pickup Slot &amp; Sheet Sync Preview</h2>
-        <form id="demoForm">
+        <h2>Collection Slot &amp; Google Sheet Preview</h2>
+        <form id="orderForm">
           <label for="slot">Collection Window</label>
           <select id="slot">
-            <option value="Morning (09:00 - 12:00)">Morning (09:00 - 12:00)</option>
-            <option value="Afternoon (13:00 - 17:00)">Afternoon (13:00 - 17:00)</option>
-            <option value="Weekend Drop (Sat 08:00 - 13:00)">Weekend Drop (Sat 08:00 - 13:00)</option>
+            <option value="Thu Morning (09:00 - 12:00)">Thu Morning (09:00 - 12:00)</option>
+            <option value="Thu Afternoon (13:00 - 17:00)">Thu Afternoon (13:00 - 17:00)</option>
+            <option value="Sat Bake Drop (08:00 - 13:00)">Sat Bake Drop (08:00 - 13:00)</option>
           </select>
           <label for="cname">Customer Name</label>
           <input id="cname" type="text" value="Alex Tan" required />
-          <label for="note">Special Request</label>
-          <input id="note" type="text" value="Less sweet, gift note included" />
-          <button type="submit" class="submit-btn">Preview Google Sheet Row</button>
+          <label for="pnote">Cake Note / Special Request</label>
+          <input id="pnote" type="text" value="Less sweet, short gift card note" />
+          <button type="submit" class="submit-btn">Add Preview Row to Google Sheet</button>
         </form>
-        <div class="sheet-box" id="out">Adjust items and click Preview to inspect the row pushed to your Orders Google Sheet.</div>
+      </div>
+    </div>
+
+    <div class="panel sheet-panel">
+      <div class="sheet-head">
+        <div>
+          <span class="ok-pill">Bake_Tally_Sheet · Google Sheets Preview</span>
+        </div>
+        <button type="button" class="reset-btn" id="resetBtn">Reset</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Slot</th>
+              <th>Customer</th>
+              <th>Bake Tally</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody id="sheetBody"></tbody>
+        </table>
       </div>
     </div>
   </div>
+
   <script>
-    document.getElementById("demoForm").addEventListener("submit", (e) => {
+    const defaultTitle = "Artisan Bakehouse Pre-Order";
+    const shopInput = document.getElementById("shopNameInput");
+    const shopTitle = document.getElementById("shopTitle");
+
+    function updateShopTitle(raw) {
+      const clean = (raw || "").trim();
+      const active = clean || defaultTitle;
+      shopTitle.textContent = active;
+      document.title = active + " · Demo";
+    }
+
+    const queryShop = new URLSearchParams(window.location.search).get("shop");
+    if (queryShop) {
+      shopInput.value = queryShop;
+      updateShopTitle(queryShop);
+    }
+    shopInput.addEventListener("input", (e) => updateShopTitle(e.target.value));
+
+    const qtys = { sourdough: 1, cheesecake: 1, pastryBox: 0, customCake: 0 };
+    const labels = {
+      sourdough: "Artisan Sourdough Loaf",
+      cheesecake: "Signature Burnt Cheesecake (6-inch)",
+      pastryBox: "Assorted Pastry & Cookie Box (6 pcs)",
+      customCake: "Custom Celebration Cake (6-inch)"
+    };
+
+    document.querySelectorAll(".qbtn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.id;
+        qtys[id] = Math.max(0, qtys[id] + Number(btn.dataset.d));
+        document.getElementById("q-" + id).textContent = String(qtys[id]);
+      });
+    });
+
+    const initialRows = [
+      {
+        slot: "Sat Bake Drop (08:00 - 13:00)",
+        customer: "Chloe Lim",
+        items: "2x Artisan Sourdough Loaf, 1x Assorted Pastry & Cookie Box (6 pcs)",
+        note: "Sliced thick if possible"
+      }
+    ];
+
+    const sheetBody = document.getElementById("sheetBody");
+
+    function appendRow(row) {
+      const tr = document.createElement("tr");
+      [row.slot, row.customer, row.items, row.note].forEach((val) => {
+        const td = document.createElement("td");
+        td.textContent = val;
+        tr.appendChild(td);
+      });
+      sheetBody.appendChild(tr);
+    }
+
+    function resetTable() {
+      sheetBody.textContent = "";
+      initialRows.forEach(appendRow);
+    }
+
+    resetTable();
+    document.getElementById("resetBtn").addEventListener("click", resetTable);
+
+    document.getElementById("orderForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      document.getElementById("out").textContent =
-        `[Orders Sheet] ${document.getElementById("slot").value} | ${document.getElementById("cname").value} | Sourdough: ${document.getElementById("q1").value}, Cheesecake: ${document.getElementById("q2").value}, Box: ${document.getElementById("q3").value} | Note: ${document.getElementById("note").value}`;
+      const summary = Object.entries(qtys)
+        .filter(([, count]) => count > 0)
+        .map(([k, count]) => `${count}x ${labels[k]}`)
+        .join(", ") || "No items selected";
+      appendRow({
+        slot: document.getElementById("slot").value,
+        customer: document.getElementById("cname").value.trim() || "Walk-in Customer",
+        items: summary,
+        note: document.getElementById("pnote").value.trim() || "None"
+      });
     });
   </script>
 </body>
